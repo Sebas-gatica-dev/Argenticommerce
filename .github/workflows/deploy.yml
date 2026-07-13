@@ -1,0 +1,82 @@
+name: ArgentiCommerce CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  api:
+    name: API tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Run backend tests
+        working-directory: apps/api
+        run: |
+          chmod +x mvnw
+          ./mvnw test
+
+  web:
+    name: Web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install dependencies
+        working-directory: apps/web
+        run: npm ci
+      - name: Build production frontend
+        working-directory: apps/web
+        env:
+          NEXT_PUBLIC_BASE_PATH: /argenticommerce
+          NEXT_PUBLIC_API_URL: /argenticommerce
+        run: npm run build
+
+  deploy:
+    name: Deploy VPS
+    runs-on: ubuntu-latest
+    needs:
+      - api
+      - web
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Configure SSH
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          test -n "$VPS_HOST"
+          test -n "$VPS_USER"
+          test -n "$VPS_SSH_KEY"
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p "${VPS_PORT:-22022}" "$VPS_HOST" >> ~/.ssh/known_hosts
+      - name: Deploy ArgentiCommerce
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          ssh -p "${VPS_PORT:-22022}" "$VPS_USER@$VPS_HOST" <<'SSH'
+            set -euo pipefail
+            cd /opt/apps/argenticommerce/repo
+            git fetch origin main
+            git checkout main
+            git pull --ff-only origin main
+            cd /opt/sgdev-infra
+            ./scripts/app-deploy.sh argenticommerce
+          SSH

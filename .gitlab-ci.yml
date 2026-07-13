@@ -1,0 +1,62 @@
+stages:
+  - test
+  - build
+  - push
+  - deploy
+
+variables:
+  DOCKER_DRIVER: overlay2
+  API_IMAGE: "$CI_REGISTRY_IMAGE/api:$CI_COMMIT_SHA"
+  WEB_IMAGE: "$CI_REGISTRY_IMAGE/web:$CI_COMMIT_SHA"
+
+test:api:
+  stage: test
+  image: eclipse-temurin:21-jdk
+  script:
+    - cd apps/api
+    - chmod +x mvnw
+    - ./mvnw test
+
+test:web:
+  stage: test
+  image: node:22-alpine
+  script:
+    - cd apps/web
+    - npm ci
+    - npm run build
+
+build:images:
+  stage: build
+  image: docker:27
+  services:
+    - docker:27-dind
+  script:
+    - docker build -t "$API_IMAGE" apps/api
+    - docker build -t "$WEB_IMAGE" apps/web
+
+push:images:
+  stage: push
+  image: docker:27
+  services:
+    - docker:27-dind
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker push "$API_IMAGE"
+    - docker push "$WEB_IMAGE"
+
+terraform:plan:
+  stage: deploy
+  image: hashicorp/terraform:1.9.8
+  script:
+    - cd infra/terraform
+    - terraform init
+    - terraform plan -var="api_image=$API_IMAGE" -var="web_image=$WEB_IMAGE"
+
+terraform:apply:
+  stage: deploy
+  image: hashicorp/terraform:1.9.8
+  when: manual
+  script:
+    - cd infra/terraform
+    - terraform init
+    - terraform apply -auto-approve -var="api_image=$API_IMAGE" -var="web_image=$WEB_IMAGE"

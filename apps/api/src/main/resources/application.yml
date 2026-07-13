@@ -1,0 +1,55 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/argenti}
+    username: ${DB_USER:argenti}
+    password: ${DB_PASSWORD:argenti}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+security:
+  jwt:
+    issuer: argenti-commerce
+    secret: ${JWT_SECRET:change-me-in-prod-change-me-in-prod-change-me}
+    expiration-minutes: ${JWT_EXP_MINUTES:240}
+
+mercadopago:
+  access-token: ${MP_ACCESS_TOKEN:}
+  webhook-secret: ${MP_WEBHOOK_SECRET:}
+
+sgdev:
+  mercadolibre:
+    enabled: ${MERCADOLIBRE_API_ENABLED:false}
+    base-url: ${MERCADOLIBRE_API_BASE_URL:}
+    service-token: ${MERCADOLIBRE_SERVICE_TOKEN:}
+    notification-url: ${MERCADOPAGO_NOTIFICATION_URL:}
+    public-base-url: ${ARGENTICOMMERCE_PUBLIC_URL:http://localhost:3000}
+
+app:
+  cors:
+    allowed-origins: ${WEB_ORIGIN:http://localhost:3000}
+  seed:
+    catalog:
+      enabled: ${CATALOG_SEED_ENABLED:false}
+      tenant-slugs: ${CATALOG_SEED_TENANT_SLUGS:mateando}
+      products-per-tenant: ${CATALOG_SEED_PRODUCTS_PER_TENANT:120}

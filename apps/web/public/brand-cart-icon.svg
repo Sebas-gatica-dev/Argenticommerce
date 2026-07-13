@@ -1,0 +1,32 @@
+<svg width="220" height="170" viewBox="0 0 220 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cartBody" x1="28" y1="28" x2="188" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3CE8C3"/>
+      <stop offset="1" stop-color="#13589C"/>
+    </linearGradient>
+    <linearGradient id="cartBase" x1="40" y1="114" x2="176" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1A95DA"/>
+      <stop offset="1" stop-color="#0C4F9B"/>
+    </linearGradient>
+    <radialGradient id="wheel" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) rotate(90) scale(18)">
+      <stop offset="0" stop-color="#0E5AA9"/>
+      <stop offset="1" stop-color="#0A3476"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="10" y="16" width="14" height="14" rx="2" fill="#1A95DA"/>
+  <rect x="30" y="4" width="16" height="16" rx="2" fill="#3CE8C3"/>
+  <rect x="48" y="22" width="12" height="12" rx="2" fill="#1A95DA"/>
+  <rect x="26" y="40" width="10" height="10" rx="2" fill="#13589C"/>
+
+  <path d="M22 56H38L54 110H170" stroke="#13589C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 54L182 46L164 108H70L52 54Z" fill="url(#cartBody)"/>
+  <path d="M66 110H174C179 110 183 114 183 119C183 124 179 128 174 128H66C61 128 57 124 57 119C57 114 61 110 66 110Z" fill="url(#cartBase)"/>
+
+  <circle cx="84" cy="136" r="18" fill="url(#wheel)"/>
+  <circle cx="84" cy="136" r="9" fill="#1E79C4"/>
+  <circle cx="150" cy="136" r="18" fill="url(#wheel)"/>
+  <circle cx="150" cy="136" r="9" fill="#1E79C4"/>
+
+  <path d="M84 136L150 136" stroke="#0E478B" stroke-width="6" stroke-linecap="round"/>
+</svg>
