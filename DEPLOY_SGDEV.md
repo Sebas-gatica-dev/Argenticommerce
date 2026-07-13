@@ -17,11 +17,8 @@ Usar estos archivos:
 
 - `sgdev-proxy`: red publica interna del gateway Nginx.
 - `sgdev-data`: red interna para `sgdev-postgres:5432`.
-- `sgdev-services`: red interna para APIs compartidas como
-  `http://mercadolibre-api:8080`.
 - Base compartida `argenticommerce` creada por el servicio
   `services/shared-db` de `Sgdev-infra`.
-- Microservicio MercadoLibre levantado si `MERCADOLIBRE_API_ENABLED=true`.
 
 ## Variables principales
 
@@ -37,11 +34,6 @@ NEXT_PUBLIC_BASE_PATH=/argenticommerce
 NEXT_PUBLIC_API_URL=/argenticommerce
 API_INTERNAL_URL=http://api:8080
 ARGENTICOMMERCE_PUBLIC_URL=https://sgdev.com.ar/argenticommerce
-
-MERCADOLIBRE_API_ENABLED=true
-MERCADOLIBRE_API_BASE_URL=http://mercadolibre-api:8080
-MERCADOLIBRE_SERVICE_TOKEN=<mismo SERVICE_TOKEN del microservicio>
-MERCADOPAGO_NOTIFICATION_URL=https://sgdev.com.ar/argenticommerce/api/payments/webhooks/mercadopago
 
 CATALOG_SEED_ENABLED=true
 CATALOG_SEED_TENANT_SLUGS=mateando
@@ -73,13 +65,7 @@ completo.
 ## GitHub Actions
 
 - `.github/workflows/ci.yml`: corre tests/build en cada push a `main`.
-- `.github/workflows/deploy-vps.yml`: deploy manual desde GitHub Actions.
 
-Secrets requeridos para el deploy manual:
-
-```bash
-VPS_HOST=143.95.217.87
-VPS_PORT=22022
-VPS_USER=root
-VPS_SSH_KEY=<private key con acceso a la VPS>
-```
+El deploy desde GitHub Actions queda deshabilitado hasta configurar secrets
+propios del repositorio. Mientras tanto, publicar desde la VPS con la infra
+SGDEV usando `/opt/sgdev-infra/scripts/app-deploy.sh argenticommerce`.

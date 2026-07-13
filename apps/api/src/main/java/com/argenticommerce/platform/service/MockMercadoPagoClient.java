@@ -6,11 +6,9 @@ import com.argenticommerce.platform.domain.Tenant;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 @Component
-@ConditionalOnProperty(prefix = "sgdev.mercadolibre", name = "enabled", havingValue = "false", matchIfMissing = true)
 public class MockMercadoPagoClient implements MercadoPagoClient {
 
     @Override

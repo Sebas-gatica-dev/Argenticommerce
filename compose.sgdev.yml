@@ -33,10 +33,6 @@ services:
       WEB_ORIGIN: ${WEB_ORIGIN:-https://sgdev.com.ar}
       MP_ACCESS_TOKEN: ${MP_ACCESS_TOKEN:-}
       MP_WEBHOOK_SECRET: ${MP_WEBHOOK_SECRET:-}
-      MERCADOLIBRE_API_ENABLED: ${MERCADOLIBRE_API_ENABLED:-true}
-      MERCADOLIBRE_API_BASE_URL: ${MERCADOLIBRE_API_BASE_URL:-http://mercadolibre-api:8080}
-      MERCADOLIBRE_SERVICE_TOKEN: ${MERCADOLIBRE_SERVICE_TOKEN:-}
-      MERCADOPAGO_NOTIFICATION_URL: ${MERCADOPAGO_NOTIFICATION_URL:-https://sgdev.com.ar/argenticommerce/api/payments/webhooks/mercadopago}
       ARGENTICOMMERCE_PUBLIC_URL: ${ARGENTICOMMERCE_PUBLIC_URL:-https://sgdev.com.ar/argenticommerce}
       CATALOG_SEED_ENABLED: ${CATALOG_SEED_ENABLED:-false}
       CATALOG_SEED_TENANT_SLUGS: ${CATALOG_SEED_TENANT_SLUGS:-mateando}
@@ -51,7 +47,6 @@ services:
         aliases:
           - argenticommerce-api
       data:
-      services:
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8080/actuator/health | grep -q UP"]
       interval: 15s
@@ -120,6 +115,3 @@ networks:
   data:
     external: true
     name: ${DATA_NETWORK:-sgdev-data}
-  services:
-    external: true
-    name: ${SERVICE_NETWORK:-sgdev-services}

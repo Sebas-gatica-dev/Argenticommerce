@@ -37,14 +37,6 @@ mercadopago:
   access-token: ${MP_ACCESS_TOKEN:}
   webhook-secret: ${MP_WEBHOOK_SECRET:}
 
-sgdev:
-  mercadolibre:
-    enabled: ${MERCADOLIBRE_API_ENABLED:false}
-    base-url: ${MERCADOLIBRE_API_BASE_URL:}
-    service-token: ${MERCADOLIBRE_SERVICE_TOKEN:}
-    notification-url: ${MERCADOPAGO_NOTIFICATION_URL:}
-    public-base-url: ${ARGENTICOMMERCE_PUBLIC_URL:http://localhost:3000}
-
 app:
   cors:
     allowed-origins: ${WEB_ORIGIN:http://localhost:3000}
