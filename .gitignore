@@ -4,6 +4,7 @@ Thumbs.db
 
 # Env
 .env
+.env.sgdev
 
 # Java
 **/target/
