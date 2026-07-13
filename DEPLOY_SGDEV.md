@@ -69,3 +69,17 @@ STRIP_PREFIX=false
 `STRIP_PREFIX=false` es importante: Next.js se construye con
 `basePath=/argenticommerce`, por lo que el Nginx interno debe recibir el path
 completo.
+
+## GitHub Actions
+
+- `.github/workflows/ci.yml`: corre tests/build en cada push a `main`.
+- `.github/workflows/deploy-vps.yml`: deploy manual desde GitHub Actions.
+
+Secrets requeridos para el deploy manual:
+
+```bash
+VPS_HOST=143.95.217.87
+VPS_PORT=22022
+VPS_USER=root
+VPS_SSH_KEY=<private key con acceso a la VPS>
+```
